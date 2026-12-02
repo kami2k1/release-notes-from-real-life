@@ -13,6 +13,9 @@ LINE = "v2.1.0 \u2014 Fixed: 'just five more minutes' in bed no longer means for
 def main() -> None:
     assert 1 <= len(LINE) <= 160, f"line is {len(LINE)} chars, must be 1-160"
     assert LINE.strip() == LINE and LINE.strip(), "line must not be only whitespace"
+    # The entry is one changelog line: a newline inside it would break the
+    # single-line gate, so reject it here instead of shipping a bad entry.
+    assert "\n" not in LINE and "\r" not in LINE, "line must be a single line"
     out_dir = "/output"
     try:
         os.makedirs(out_dir, exist_ok=True)
